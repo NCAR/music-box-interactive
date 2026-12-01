@@ -16,12 +16,15 @@ export const DEFAULT_RATE_UNIT = 'molecule'
 // parameter in the rate formula (rate_constant_functions.hpp in MICM):
 //   Troe:                        k = k0[M] / (1 + k0[M]/kinf) F, so k0 has the order n + 1.
 //   Ternary chemical activation: k = k0 / (1 + k0[M]/kinf) F, so kinf has the order n - 1.
+//   JPL-19:                      k = k_f + kint (1 - k_f/kinf), where k_f is the Troe rate, so
+//                                k0 has the order n + 1, and kinf and kint have the order n.
 // k0[M]/kinf has no unit, so kinf has the order of k0 minus 1. JPL gives the same units: for
 // OH + CO, k0 is in cm3 molecule-1 s-1 and kinf is in s-1.
 export const RATE_UNIT_PARAMETERS = {
   ARRHENIUS: { A: 0 },
   TROE: { k0_A: 1, kinf_A: 0 },
   TERNARY_CHEMICAL_ACTIVATION: { k0_A: 0, kinf_A: -1 },
+  TERNARY_CHEMICAL_ACTIVATION_JPL19: { k0_A: 1, kinf_A: 0, kint_A: 0 },
   BRANCHED_NO_RO2: { X: 0 },
   TUNNELING: { A: 0 },
 }

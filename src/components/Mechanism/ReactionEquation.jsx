@@ -48,6 +48,37 @@ const FalloffEquation = ({ children }) => (
   </div>
 )
 
+// One Arrhenius term of the JPL-19 rate: k_x = k_xA · e^(k_xC/T) · (T/k_xD)^k_xB.
+const JPL19Term = ({ term }) => (
+  <div>
+    k<Sub>{term}</Sub> = k<Sub>{term}A</Sub> · e
+    <Sup>
+      k<Sub>{term}C</Sub>/T
+    </Sup>{' '}
+    · (T/k<Sub>{term}D</Sub>)
+    <Sup>
+      k<Sub>{term}B</Sub>
+    </Sup>
+  </div>
+)
+
+const JPL19Equation = () => (
+  <div className="space-y-1 text-left text-base">
+    <JPL19Term term="0" />
+    <JPL19Term term="inf" />
+    <JPL19Term term="int" />
+    <div>
+      k<Sub>f</Sub> = k<Sub>0</Sub>[M] / (1 + k<Sub>0</Sub>[M] / k<Sub>inf</Sub>) · F<Sub>c</Sub>
+      <Sup>
+        N / (N + [log<Sub>10</Sub>(k<Sub>0</Sub>[M] / k<Sub>inf</Sub>)]<Sup>2</Sup>)
+      </Sup>
+    </div>
+    <div>
+      k = k<Sub>f</Sub> + k<Sub>int</Sub> · (1 − k<Sub>f</Sub> / k<Sub>inf</Sub>)
+    </div>
+  </div>
+)
+
 const EQUATIONS = {
   ARRHENIUS: {
     equation: (
@@ -63,6 +94,10 @@ const EQUATIONS = {
         k<Sub>0</Sub> / (1 + k<Sub>0</Sub>[M] / k<Sub>inf</Sub>)
       </FalloffEquation>
     ),
+    legend: FALLOFF_LEGEND,
+  },
+  TERNARY_CHEMICAL_ACTIVATION_JPL19: {
+    equation: <JPL19Equation />,
     legend: FALLOFF_LEGEND,
   },
   TROE: {

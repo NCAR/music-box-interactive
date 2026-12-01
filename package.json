@@ -12,7 +12,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@ncar/music-box": "github:NCAR/music-box#a3ece6b383be25a92ebb74957f31490cfe6b331a",
+    "@ncar/music-box": "github:NCAR/music-box#0844951fd0b76ac0f4ae4b80bb9cf03378dd9b61",
     "@radix-ui/react-alert-dialog": "^1.1.15",
     "@radix-ui/react-icons": "^1.3.2",
     "@radix-ui/react-slot": "^1.2.4",
