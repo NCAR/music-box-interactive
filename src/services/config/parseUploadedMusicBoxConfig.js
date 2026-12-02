@@ -5,6 +5,7 @@ import {
   writeConfigFiles,
   readConfigFromFile,
 } from '@ncar/music-box'
+import { mechanismOrThrow } from './parseResult'
 
 // __MACOSX/ and .DS_Store are artifacts of zipping a folder on macOS, not real config content.
 const IGNORED_PATH_PATTERN = /(^|\/)(__MACOSX|\.DS_Store)(\/|$)/i
@@ -78,7 +79,7 @@ async function parseMechanismFiles(files, entryPoint) {
   await initModule()
   let mechanism
   try {
-    mechanism = mechanismConfiguration.parseMechanismFromFiles(files, entryPoint)
+    mechanism = mechanismOrThrow(mechanismConfiguration.parseMechanismFromFiles(files, entryPoint))
   } catch (error) {
     const message = String(error?.message || error)
       .replace(MUSICA_PARSE_DIR_PATTERN, '')

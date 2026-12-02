@@ -63,6 +63,14 @@ describe('rate parameter order', () => {
     expect(parameterOrder(ternary, 'kinf_A')).toBe(1)
   })
 
+  it('gives k0 of JPL-19 one order more, and kinf and kint the order of the reaction', () => {
+    const jpl19 = { type: 'TERNARY_CHEMICAL_ACTIVATION_JPL19', ...twoReactants }
+    expect(parameterOrder(jpl19, 'k0_A')).toBe(3)
+    expect(parameterOrder(jpl19, 'kinf_A')).toBe(2)
+    expect(parameterOrder(jpl19, 'kint_A')).toBe(2)
+    expect(parameterOrder(jpl19, 'kint_D')).toBeNull()
+  })
+
   it('gives no order to a parameter without a concentration unit', () => {
     expect(parameterOrder({ type: 'ARRHENIUS', ...twoReactants }, 'C')).toBeNull()
     expect(parameterOrder({ type: 'PHOTOLYSIS', ...twoReactants }, 'scaling factor')).toBeNull()
@@ -239,6 +247,11 @@ describe('reaction editor with rate parameter units', () => {
     ['TROE', 'kinf_A', { ...twoReactants, k0_A: 1, kinf_A: 2 }],
     ['TERNARY_CHEMICAL_ACTIVATION', 'k0_A', { ...twoReactants, k0_A: 1, kinf_A: 2 }],
     ['TERNARY_CHEMICAL_ACTIVATION', 'kinf_A', { ...twoReactants, k0_A: 1, kinf_A: 2 }],
+    [
+      'TERNARY_CHEMICAL_ACTIVATION_JPL19',
+      'kint_A',
+      { ...twoReactants, k0_A: 1, kinf_A: 2, kint_A: 3 },
+    ],
     ['BRANCHED_NO_RO2', 'X', { reactants: twoReactants.reactants, ...BRANCHED_PRODUCTS, X: 1 }],
     ['TUNNELING', 'A', { ...twoReactants, A: 1 }],
   ])('updates %s %s when a reactant is removed', (type, key, fields) => {

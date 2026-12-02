@@ -3,6 +3,7 @@ import { EmissionReactionForm } from './EmissionReaction'
 import { FirstOrderLossReactionForm } from './FirstOrderLossReaction'
 import { PhotolysisReactionForm } from './PhotolysisReaction'
 import { TernaryChemicalActivationReactionForm } from './TernaryChemicalActivationReaction'
+import { TernaryChemicalActivationJPL19ReactionForm } from './TernaryChemicalActivationJPL19Reaction'
 import { TroeReactionForm } from './TroeReaction'
 import { BranchedReactionForm } from './BranchedReaction'
 import { TunnelingReactionForm } from './TunnelingReaction'
@@ -82,6 +83,51 @@ const FALLOFF_PARAMETERS = [
   },
 ]
 
+// JPL-19 adds a reference temperature D to k0 and kinf, and a chemical activation term k_int.
+const referenceTemperature = (term) => ({
+  key: `${term}_D`,
+  placeholder: '298.0',
+  name: 'Reference temperature',
+  description: `The reference temperature D in (T / D)^B of ${term === 'k0' ? 'k_0' : 'k_inf'}.`,
+  unit: 'K',
+})
+const fallOffParameter = (key) => FALLOFF_PARAMETERS.find((parameter) => parameter.key === key)
+const JPL19_PARAMETERS = [
+  ...['k0_A', 'k0_B', 'k0_C'].map(fallOffParameter),
+  referenceTemperature('k0'),
+  ...['kinf_A', 'kinf_B', 'kinf_C'].map(fallOffParameter),
+  referenceTemperature('kinf'),
+  {
+    key: 'kint_A',
+    placeholder: '1.0',
+    name: 'Chemical activation pre-exponential factor',
+    description: 'Arrhenius parameter A of the chemical activation rate constant k_int.',
+    unit: '(mol m^-3)^-(n-1) s^-1',
+  },
+  {
+    key: 'kint_B',
+    placeholder: '0.0',
+    name: 'Chemical activation temperature-scaling parameter',
+    description: 'Arrhenius parameter B of k_int.',
+    unit: 'unitless',
+  },
+  {
+    key: 'kint_C',
+    placeholder: '0.0',
+    name: 'Chemical activation exponential factor',
+    description: 'Arrhenius parameter C of k_int.',
+    unit: 'K',
+  },
+  {
+    key: 'kint_D',
+    placeholder: '298.0',
+    name: 'Reference temperature',
+    description: 'The reference temperature D in (T / D)^B of k_int.',
+    unit: 'K',
+  },
+  ...['Fc', 'N'].map(fallOffParameter),
+]
+
 export const reactionRegistry = [
   {
     type: 'ARRHENIUS',
@@ -149,6 +195,12 @@ export const reactionRegistry = [
     parameters: FALLOFF_PARAMETERS,
     label: 'Ternary chemical activation',
     component: TernaryChemicalActivationReactionForm,
+  },
+  {
+    type: 'TERNARY_CHEMICAL_ACTIVATION_JPL19',
+    parameters: JPL19_PARAMETERS,
+    label: 'Ternary chemical activation (JPL-19)',
+    component: TernaryChemicalActivationJPL19ReactionForm,
   },
   {
     type: 'TROE',

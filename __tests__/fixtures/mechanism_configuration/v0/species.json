@@ -6,7 +6,8 @@
     },
     {
       "name": "bar",
-      "type": "CHEM_SPEC"
+      "type": "CHEM_SPEC",
+      "molecular weight [kg mol-1]": 0.025
     },
     {
       "name": "buz",
