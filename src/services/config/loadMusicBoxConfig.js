@@ -21,12 +21,15 @@ import { bindRateColumns } from '../conditions/rateColumns'
 import { bindConcentrationColumns } from '../conditions/speciesColumns'
 import { withSpeciesIds, withSpeciesNames } from '../mechanism/speciesIds'
 import { resetSimulation } from '../../redux/slices/simulationSlice'
+import { mechanismOrThrow } from './parseResult'
 
 // MUSICA's parser validates the mechanism, fills in default values, and gives back the canonical
-// v1 format. It throws an Error with the parser messages when the mechanism is not valid.
+// v1 format. This throws an Error with the parser messages when the mechanism is not valid.
 const parseMechanism = async (mechanism) => {
   await initModule()
-  return mechanismConfiguration.parseMechanismFromString(JSON.stringify(mechanism))
+  return mechanismOrThrow(
+    mechanismConfiguration.parseMechanismFromString(JSON.stringify(mechanism))
+  )
 }
 
 // Converts a music-box config into the shape Redux stores. MUSICA's parser validates the

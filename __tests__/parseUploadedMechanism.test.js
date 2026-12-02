@@ -14,8 +14,8 @@ import conditionsReducer from '../src/redux/slices/conditionsSlice'
 import simulationReducer from '../src/redux/slices/simulationSlice'
 
 // Covers the upload of a mechanism configuration without a music-box configuration. The
-// fixtures are the examples of https://github.com/NCAR/MechanismConfiguration/tree/main/examples,
-// without v1.4. The app does not support the v1.4 reaction types yet.
+// fixtures are the examples of https://github.com/NCAR/MechanismConfiguration/tree/main/examples.
+// The v0 species "bar" also has a molecular weight, because its SURFACE reaction needs one.
 
 // Vitest runs from the repository root. In jsdom, import.meta.url is not a file URL.
 const FIXTURES = `${resolve('__tests__/fixtures/mechanism_configuration')}/`
@@ -42,6 +42,8 @@ const SINGLE_FILE_EXAMPLES = [
   ['v1/1.2/config.yaml', 10, 13],
   ['v1/1.3/config.json', 10, 13],
   ['v1/1.3/config.yaml', 10, 13],
+  ['v1/1.4/config.json', 10, 14],
+  ['v1/1.4/config.yaml', 10, 14],
   ['v1/cam_cloud_chemistry.json', 10, 0],
   ['v1/cam_cloud_chemistry.yaml', 10, 0],
   ['v1/full_configuration.json', 7, 13],

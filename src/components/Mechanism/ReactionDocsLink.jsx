@@ -9,6 +9,7 @@ const DOCS_PAGES = {
   PHOTOLYSIS: 'photolysis',
   SURFACE: 'surface',
   TERNARY_CHEMICAL_ACTIVATION: 'ternary_chemical_activation',
+  TERNARY_CHEMICAL_ACTIVATION_JPL19: 'ternary_chemical_activation_jpl19',
   TROE: 'troe',
   TUNNELING: 'tunneling',
   USER_DEFINED: 'user_defined',
