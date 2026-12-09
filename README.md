@@ -16,6 +16,22 @@ npm install
 npm run dev
 ```
 
+### Open a mechanism from Chemistry Cafe
+
+[Chemistry Cafe](https://github.com/NCAR/chemistry-cafe) can send a mechanism to MusicBox
+Interactive. Chemistry Cafe opens MusicBox Interactive with `?import=chemistry-cafe`, and the two
+tabs exchange the mechanism with `window.postMessage`. MusicBox Interactive accepts the mechanism
+only from the origins in `VITE_CHEMISTRY_CAFE_ORIGINS`, a comma-separated list. The default
+allows local development (`http://localhost:5173`), the Chemistry Cafe QA site
+(`https://chemistrycafe-devel.acom.ucar.edu` and `https://chemcafe-dev.k8s.ucar.edu`), and the
+Chemistry Cafe production site (`https://chemistrycafe.acom.ucar.edu`).
+
+To test it locally, run MusicBox Interactive on another port, because Chemistry Cafe uses 5173:
+
+```bash
+npm run dev -- --port 5174 --strictPort
+```
+
 ## Running with Docker 
 
 The Docker image builds the app and serves it with nginx on port 80.
