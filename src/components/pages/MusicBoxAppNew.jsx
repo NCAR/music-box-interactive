@@ -10,6 +10,7 @@ import AboutPage from './AboutPage'
 import { resetMechanism } from '../../redux/slices/mechanismSlice'
 import { resetConditions } from '../../redux/slices/conditionsSlice'
 import { resetSimulation } from '../../redux/slices/simulationSlice'
+import { useChemistryCafeImport } from '../../hooks/useChemistryCafeImport'
 
 /**
  * AppContent Component
@@ -26,6 +27,9 @@ function AppContent() {
     dispatch(resetSimulation())
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // Loads a mechanism that Chemistry Cafe sends. This runs after the reset above.
+  useChemistryCafeImport()
 
   // Client-side navigation preserves scroll position; reset it so each route starts at the top.
   useEffect(() => {
